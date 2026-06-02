@@ -1,0 +1,21 @@
+{
+  "name": "live2d-emotion-desktop",
+  "version": "1.0.0",
+  "description": "Live2D Desktop App with Real-time Emotion Analysis",
+  "main": "frontend/main.js",
+  "scripts": {
+    "start": "concurrently \"npm run backend\" \"npm run electron\"",
+    "electron": "electron .",
+    "backend": "cd backend && python -m uvicorn main:app --host 0.0.0.0 --port 8765",
+    "install-all": "npm install && cd backend && pip install -r requirements.txt"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "electron": "^28.0.0"
+  },
+  "dependencies": {
+    "ws": "^8.16.0"
+  }
+}
